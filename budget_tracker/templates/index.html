@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Budget Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Personal Budget Tracker</h1>
+
+        <form action="/add" method="POST" class="form-section">
+            <label>
+                <input type="radio" name="type" value="Income" required> Income
+            </label>
+            <label>
+                <input type="radio" name="type" value="Expense"> Expense
+            </label>
+            <input type="text" name="amount" placeholder="Enter Amount" required>
+            <input type="text" name="description" placeholder="Enter Description" required>
+            <button type="submit">➕ Add</button>
+        </form>
+
+        <div class="ticker">
+            <p>📈 Live Stock Index: {{ stock_index }}</p>
+            <p>🪙 Gold Rate: {{ gold_rate }}</p>
+        </div>
+
+        <h2>Transactions - Page {{ page }}</h2>
+        <div class="transactions">
+            <ul>
+                {% for t in transactions %}
+                    <li>📝 <strong>{{ t.type }}</strong> | ₹{{ t.amount }} | {{ t.description }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="navigation">
+            {% if page > 1 %}
+                <a class="page" href="/page/{{ page - 1 }}">⬅️ Prev</a>
+            {% endif %}
+            {% if page < total_pages %}
+                <a class="page" href="/page/{{ page + 1 }}">Next ➡️</a>
+            {% endif %}
+        </div>
+
+        <div class="actions">
+            <a href="/summary" class="btn summary">📊 Show Summary</a>
+            <a href="/reset" class="btn reset">♻️ Reset</a>
+            <a href="/restore" class="btn restore">🔄 Restore Sample</a>
+        </div>
+    </div>
+
+    <img src="{{ url_for('static', filename='money.gif') }}" class="animation" alt="Money Animation">
+</body>
+</html>

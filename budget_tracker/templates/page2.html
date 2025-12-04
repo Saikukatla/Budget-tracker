@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Budget Tracker - Page 2</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='animations.js') }}" defer></script>
+</head>
+<body>
+  <div class="container animate-money">
+    <h1>💰 Budget Tracker (Page 2)</h1>
+
+    <div class="live-data">
+      <p>📉 Stocks: {{ stock_index }}</p>
+      <p>🥇 Gold: {{ gold_rate }}</p>
+    </div>
+
+    <div class="buttons">
+      <button onclick="confirmReset()">🗑️ Reset All</button>
+      <button onclick="window.location.href='/restore';">🔄 Restore Sample</button>
+      <a href="/summary"><button>📊 Summary</button></a>
+    </div>
+
+    <h2>Page 2 Transactions</h2>
+    <table>
+      <tr><th>Date</th><th>Type</th><th>Amount (₹)</th><th>Description</th></tr>
+      {% for t in transactions %}
+      <tr><td>{{ t[0] }}</td><td>{{ t[1] }}</td><td>{{ t[2] }}</td><td>{{ t[3] }}</td></tr>
+      {% endfor %}
+    </table>
+
+    <a href="/page/1">⬅️ Previous Page</a>
+  </div>
+</body>
+</html>

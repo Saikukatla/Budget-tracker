@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Summary</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📜 Budget Summary</h1>
+        <p><strong>Total Income:</strong> ₹{{ income }}</p>
+        <p><strong>Total Expense:</strong> ₹{{ expense }}</p>
+        <p><strong>Balance:</strong> ₹{{ balance }}</p>
+        <a href="/" class="btn">⬅ Back</a>
+    </div>
+</body>
+</html>
